@@ -1,0 +1,338 @@
+/* Order sets the cascade: reset, then components, then theme. */
+@import "allo-font/friendly";
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+
+/* Unlayered, so these override the theme's own font and cooler greys. */
+:root,
+[data-astryx-theme],
+.verdict {
+  --font-family-body: "Allo", system-ui, sans-serif;
+  --font-family-heading: "Allo", system-ui, sans-serif;
+  --color-background-body: light-dark(#fbfbfa, #141413);
+  --color-background-surface: light-dark(#ffffff, #1c1c1a);
+  --color-text-primary: light-dark(#1a1a19, #f2f1ee);
+  --color-text-secondary: light-dark(#696863, #9d9c96);
+  --color-border: light-dark(#e8e7e3, #2b2b28);
+
+  /* Magic's colors, shifted per mode so white and black stay visible. */
+  --mana-W: light-dark(#a8831a, #f3e3ae);
+  --mana-U: light-dark(#1c6fb3, #58aaec);
+  --mana-B: light-dark(#3a3340, #94849f);
+  --mana-R: light-dark(#c8391f, #ef6f57);
+  --mana-G: light-dark(#1f7a45, #4fb67b);
+  --mana-C: light-dark(#7d7a74, #a8a49c);
+}
+
+body {
+  background: var(--color-background-body);
+}
+
+.page {
+  display: grid;
+  gap: 40px;
+  isolation: isolate;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 48px 20px;
+  color: var(--color-text-primary);
+}
+
+.band {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+}
+
+/* The band's colors, blurred into a glow behind the top of the page. */
+.glow {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 760px;
+  overflow: hidden;
+  mask-image: linear-gradient(#000, transparent);
+  pointer-events: none;
+}
+
+.glow div {
+  position: absolute;
+  inset: -120px -10% 260px;
+  opacity: 0.34;
+  filter: blur(90px);
+  animation:
+    glow-in 1200ms ease-out,
+    drift 24s ease-in-out infinite alternate;
+}
+
+.page > header {
+  display: grid;
+  gap: 16px;
+  max-width: 760px;
+}
+
+h1 {
+  font-size: clamp(44px, 9vw, 92px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+header p {
+  max-width: 48ch;
+}
+
+.page > form {
+  align-self: start;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-background-surface);
+}
+
+.result {
+  display: grid;
+  gap: 32px;
+  align-content: start;
+}
+
+/* An empty live region should not take up a grid gap. */
+.result > :empty {
+  position: absolute;
+}
+
+@media (min-width: 860px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 56px;
+    row-gap: 64px;
+    padding-block: 96px 64px;
+  }
+
+  .page > header,
+  .page > footer {
+    grid-column: 1 / -1;
+  }
+
+  .page > form {
+    padding: 32px;
+  }
+}
+
+/* Text filled with color stripes. */
+.painted {
+  /* The color is only painted inside this box, so it needs room around the glyphs. */
+  padding: 0.15em 0.08em;
+  margin-inline: -0.08em;
+  background-clip: text;
+  color: transparent;
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  margin-top: 8px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+/* Always dark, so the letter and total read the same over any card art. */
+.verdict {
+  color-scheme: dark;
+  position: relative;
+  display: flex;
+  align-items: end;
+  gap: 20px;
+  min-height: 320px;
+  padding: 28px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #141413;
+  color: var(--color-text-primary);
+  animation: arrive 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.art img {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #141413 12%, #141413d9 45%, #14141300 85%);
+}
+
+.verdict h2 {
+  position: relative;
+  font-size: 184px;
+  font-weight: 700;
+  line-height: 0.75;
+  animation: pop 700ms 150ms cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+}
+
+.verdict p {
+  position: relative;
+  display: grid;
+  line-height: 1.4;
+}
+
+.verdict strong {
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.verdict p span {
+  color: var(--color-text-secondary);
+}
+
+.ladder,
+.costs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.ladder li {
+  display: grid;
+  grid-template-columns: 24px 1fr 80px;
+  align-items: center;
+  gap: 12px;
+  padding-block: 8px;
+  color: var(--color-text-secondary);
+}
+
+.ladder li > :first-child {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ladder li > :last-child {
+  text-align: end;
+}
+
+.ladder li[aria-current] {
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+
+.meter {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--color-border);
+}
+
+.meter div {
+  height: 100%;
+  animation: fill 700ms calc(var(--row) * 90ms) cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  transform-origin: left;
+}
+
+.costs {
+  margin-block: 8px 16px;
+}
+
+.costs li {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.costs li > :nth-child(3) {
+  margin-inline-start: auto;
+  font-weight: 700;
+}
+
+.cost-bar {
+  position: absolute;
+  inset: auto auto -1px 0;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--color-text-secondary);
+  animation: fill 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: left;
+}
+
+.costs small {
+  display: block;
+  color: var(--color-text-secondary);
+}
+
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 3px;
+  width: 30px;
+  padding-top: 6px;
+}
+
+.dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@keyframes glow-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(6%) scale(1.12);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::after {
+    animation: none;
+  }
+}
