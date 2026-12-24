@@ -2,18 +2,16 @@ import { Banner } from '@astryxdesign/core/Banner';
 import { Button } from '@astryxdesign/core/Button';
 import { NumberInput } from '@astryxdesign/core/NumberInput';
 import { Stack } from '@astryxdesign/core/Stack';
-import { Text } from '@astryxdesign/core/Text';
 import { TextArea } from '@astryxdesign/core/TextArea';
 import { type FormEvent, useState } from 'react';
-import priceList from '../commander_point_buy.csv?raw';
 import { BracketLadder } from './BracketLadder';
-import { COLORS, colorsOf, stripes } from './colors';
+import { COLORS, colorsOf } from './colors';
 import { type ParsedDecklist, parseCommanders, parseDecklist } from './decklist';
+import { Page } from './Page';
+import { COMBOS, PRICES } from './rules';
 import { CostlyCards, ScoreSummary } from './ScoreReport';
-import { parsePrices, scoreDeck } from './score';
+import { scoreDeck } from './score';
 import { type CardFacts, lookUpCards } from './scryfall';
-
-const PRICES = parsePrices(priceList);
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -60,7 +58,12 @@ export function App() {
   }
 
   const score =
-    submitted && scoreDeck(submitted.list, submitted.facts, PRICES, otherCombos);
+    submitted &&
+    scoreDeck(submitted.list, submitted.facts, {
+      prices: PRICES,
+      combos: COMBOS,
+      otherCombos,
+    });
 
   const commanders = score?.cards.filter((card) => card.isCommander) ?? [];
   const colors =
@@ -69,23 +72,12 @@ export function App() {
       : COLORS;
 
   return (
-    <main className="page">
-      <div className="band" style={{ background: stripes(colors) }} />
-      <div className="glow">
-        <div key={colors.join()} style={{ background: stripes(colors) }} />
-      </div>
-      <header>
-        <h1>
-          MtG Deck{' '}
-          <span className="painted" style={{ backgroundImage: stripes(colors) }}>
-            Tiers
-          </span>
-        </h1>
-        <Text as="p" type="large">
-          Every card costs 1 point unless it is on the price list. The commander counts
-          double. The total sets the tier.
-        </Text>
-      </header>
+    <Page
+      colors={colors}
+      title="MtG Deck"
+      paintedTitle="Tiers"
+      intro="Every card costs 1 point unless it is on the price list. The commander counts double. The total sets the tier."
+    >
       <form onSubmit={submit}>
         <Stack gap={6}>
           <TextArea
@@ -106,7 +98,7 @@ export function App() {
           />
           <NumberInput
             label="Other two-card infinites"
-            description="Adds 15 points each. Already counted for you: Thassa's Oracle with Demonic Consultation or Tainted Pact, and Selvala with Umbral Mantle."
+            description="Adds 15 points each. Leave out the pairs on the Combos page, which are counted for you."
             value={otherCombos}
             onChange={setOtherCombos}
             min={0}
@@ -136,13 +128,6 @@ export function App() {
         <BracketLadder score={score} colors={colors} />
         {score && <CostlyCards score={score} otherCombos={otherCombos} />}
       </div>
-      <footer>
-        <Text as="p" color="secondary">
-          Card names, art and the banned list come from Scryfall. Unofficial fan
-          content, not approved or endorsed by Wizards of the Coast. Card art is ©
-          Wizards of the Coast.
-        </Text>
-      </footer>
-    </main>
+    </Page>
   );
 }

@@ -41,10 +41,17 @@ deliberate project-specific override and says so explicitly.
   parses the text, `src/scryfall.ts` looks cards up from the visitor's browser
   (real names and the current banned list), and `src/score.ts` applies the rules.
   Logic stays in modules that do not import React.
+- Three pages, each a real HTML file so GitHub Pages can serve it: the scorer
+  (`index.html`, `src/App.tsx`), the price list (`cards/index.html`,
+  `src/CardsPage.tsx`) and the combos (`combos/index.html`, `src/CombosPage.tsx`).
+  `src/Page.tsx` is their shared frame. A new page also needs an entry in
+  `vite.config.ts`.
 - `commander_point_buy.csv` is the price list, bundled at build time; edit prices
   there. `commander_point_buy.md` holds the rules; its bracket limits, multiplier
   and surcharge are constants in `src/score.ts` and must be changed in both.
-- Only the two-card combos named in those documents are detected (`COMBOS`).
+- `commander_combos.csv` lists every two-card combo the scorer detects; the Combos
+  page shows the same file. The user approved the list, which was drafted from
+  Commander Spellbook. Overlapping pairs are each charged.
 - The app is served from `/tiers/` (`base` in `vite.config.ts`). `root/` is
   copied to the top of `dist/` and redirects `/` to the app until a company
   homepage replaces it.

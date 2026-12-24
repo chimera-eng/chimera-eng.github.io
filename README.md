@@ -2,7 +2,8 @@
 
 A static website that assigns a bracket to a Magic: The Gathering Commander
 decklist, using the point buy rules in `commander_point_buy.md` and the prices in
-`commander_point_buy.csv`. Card names and the banned list come from Scryfall.
+`commander_point_buy.csv`. Two-card combos are listed in `commander_combos.csv`.
+Card names and the banned list come from Scryfall.
 
 ## Prerequisites
 

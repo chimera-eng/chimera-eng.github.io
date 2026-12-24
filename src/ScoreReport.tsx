@@ -91,9 +91,9 @@ export function CostlyCards({
         colors: colorsOf(card.colors),
         points: card.points * card.quantity,
       })),
-    ...score.combos.map((pair) => ({
-      name: pair.join(' + '),
-      note: 'Two-card combo',
+    ...score.combos.map(({ cards, produces }) => ({
+      name: cards.join(' + '),
+      note: `Two-card combo: ${produces}`,
       colors: [],
       points: COMBO_SURCHARGE,
     })),
