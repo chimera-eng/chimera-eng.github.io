@@ -1,0 +1,32 @@
+# Shared workspace assets, linked in as directory junctions.
+# Git follows a junction as a real directory; without these lines every project
+# would commit its own copy of the shared skills and standards, and they would
+# drift apart. Edit them at the workspace root instead.
+.claude/skills/
+.claude/standards/
+
+# Local agent state
+.claude/settings.local.json
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build output and dependencies — extend per language
+dist/
+build/
+out/
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
